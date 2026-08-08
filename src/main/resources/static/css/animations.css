@@ -1,0 +1,124 @@
+/* ==========================================================================
+   CYBER HEIST — Animations
+   ========================================================================== */
+
+@keyframes ch-grid-drift {
+    from { background-position: 0 0, 0 0; }
+    to { background-position: 42px 42px, 42px 42px; }
+}
+
+@keyframes ch-pulse-glow {
+    0%, 100% { text-shadow: 0 0 12px var(--ch-cyan); }
+    50% { text-shadow: 0 0 26px var(--ch-cyan), 0 0 40px var(--ch-neon-purple); }
+}
+
+@keyframes ch-pulse-scale {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+}
+
+@keyframes ch-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes ch-ripple {
+    to { transform: scale(3); opacity: 0; }
+}
+
+.ch-fade-in {
+    opacity: 0;
+    transform: translateY(18px);
+    animation: ch-fade-in-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: var(--delay, 0s);
+}
+@keyframes ch-fade-in-up {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Hint pulse when a new hint arrives */
+.ch-hint-pulse {
+    animation: ch-hint-flash 0.5s ease;
+}
+@keyframes ch-hint-flash {
+    0% { background: rgba(255,255,255,0.12); }
+    100% { background: transparent; }
+}
+
+/* Guess input shake on invalid entry */
+.ch-shake {
+    animation: ch-shake-kf 0.4s ease;
+}
+@keyframes ch-shake-kf {
+    10%, 90% { transform: translateX(-2px); }
+    20%, 80% { transform: translateX(4px); }
+    30%, 50%, 70% { transform: translateX(-8px); }
+    40%, 60% { transform: translateX(8px); }
+}
+
+/* Screen shake on mission failure */
+.ch-screen-shake {
+    animation: ch-screen-shake-kf 0.55s ease;
+}
+@keyframes ch-screen-shake-kf {
+    10%, 90% { transform: translate3d(-1px, 0, 0); }
+    20%, 80% { transform: translate3d(2px, 0, 0); }
+    30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+    40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+
+/* Number reveal pop for new history rows */
+.ch-pop-in {
+    animation: ch-pop-in-kf 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes ch-pop-in-kf {
+    0% { opacity: 0; transform: scale(0.85) translateY(6px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Outcome card entrance */
+.ch-outcome-overlay.ch-visible .ch-outcome-card {
+    animation: ch-outcome-pop 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes ch-outcome-pop {
+    0% { opacity: 0; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+/* Win glow pulse */
+.ch-outcome-overlay.ch-win .ch-outcome-card {
+    box-shadow: 0 0 60px rgba(52,211,153,0.4);
+    animation: ch-outcome-pop 0.5s cubic-bezier(0.22,1,0.36,1), ch-win-glow 2s ease-in-out 0.5s infinite;
+}
+@keyframes ch-win-glow {
+    0%, 100% { box-shadow: 0 0 40px rgba(52,211,153,0.3); }
+    50% { box-shadow: 0 0 70px rgba(52,211,153,0.55); }
+}
+
+/* Counter tick (used briefly by JS while animating numbers) */
+.ch-counting { color: var(--ch-cyan); }
+
+/* Loading screen */
+.ch-loading-screen {
+    position: fixed; inset: 0;
+    z-index: 5000;
+    background: var(--ch-bg-void);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+.ch-loading-screen.ch-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.ch-loading-glyph {
+    font-size: 3rem;
+    color: var(--ch-cyan);
+    animation: ch-spin 2.4s linear infinite, ch-pulse-glow 2s ease-in-out infinite;
+}
+.ch-loading-text {
+    font-family: var(--ch-font-mono);
+    color: var(--ch-text-muted);
+    letter-spacing: 0.2em;
+    font-size: 0.8rem;
+}

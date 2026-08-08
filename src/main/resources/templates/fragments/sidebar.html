@@ -1,0 +1,52 @@
+<!-- Animated loading screen, shown briefly on every authenticated page load -->
+<div th:fragment="loading" class="ch-loading-screen" id="chLoadingScreen">
+    <div class="ch-loading-glyph">◈</div>
+    <div class="ch-loading-text">ESTABLISHING SECURE CONNECTION...</div>
+</div>
+
+<!-- Animated app sidebar shown on every authenticated page -->
+<nav th:fragment="sidebar(active)" class="ch-sidebar" id="chSidebar">
+    <div class="ch-sidebar-brand">
+        <span class="ch-logo-glyph">◈</span>
+        <span class="ch-logo-text">CYBER<br>HEIST</span>
+    </div>
+
+    <ul class="ch-nav">
+        <li>
+            <a th:href="@{/dashboard}" th:classappend="${active == 'dashboard'} ? 'active'">
+                <i class="bi bi-speedometer2"></i><span>Dashboard</span>
+            </a>
+        </li>
+        <li>
+            <a th:href="@{/game/select}" th:classappend="${active == 'game'} ? 'active'">
+                <i class="bi bi-cpu"></i><span>New Mission</span>
+            </a>
+        </li>
+        <li>
+            <a th:href="@{/leaderboard}" th:classappend="${active == 'leaderboard'} ? 'active'">
+                <i class="bi bi-bar-chart-steps"></i><span>Leaderboard</span>
+            </a>
+        </li>
+        <li>
+            <a th:href="@{/achievements}" th:classappend="${active == 'achievements'} ? 'active'">
+                <i class="bi bi-patch-check"></i><span>Achievements</span>
+            </a>
+        </li>
+        <li>
+            <a th:href="@{/profile}" th:classappend="${active == 'profile'} ? 'active'">
+                <i class="bi bi-person-badge"></i><span>Profile</span>
+            </a>
+        </li>
+    </ul>
+
+    <div class="ch-sidebar-footer">
+        <button type="button" id="soundToggleBtn" class="ch-icon-btn" title="Toggle sound">
+            <i class="bi bi-volume-up-fill"></i>
+        </button>
+        <form th:action="@{/logout}" method="post" class="d-inline">
+            <button type="submit" class="ch-icon-btn" title="Disconnect">
+                <i class="bi bi-power"></i>
+            </button>
+        </form>
+    </div>
+</nav>

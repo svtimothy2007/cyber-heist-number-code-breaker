@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Achievements')}"></head>
+<body class="ch-app-body">
+
+<canvas id="particlesCanvas" class="ch-particles"></canvas>
+<div class="ch-cursor-dot"></div>
+<div class="ch-cursor-ring"></div>
+
+<div th:replace="~{fragments/sidebar :: loading}"></div>
+
+<div th:replace="~{fragments/sidebar :: sidebar('achievements')}"></div>
+
+<main class="ch-main">
+    <section class="ch-page-header ch-fade-in">
+        <p class="ch-eyebrow">HALL OF FAME</p>
+        <h1 class="ch-hero-title">ACHIEVEMENTS</h1>
+        <p class="ch-hero-sub"><span th:text="${#lists.size(unlocked)}">0</span> / <span th:text="${#lists.size(all)}">0</span> unlocked</p>
+    </section>
+
+    <section class="ch-grid-achievements">
+        <div class="ch-achievement-card ch-glass ch-fade-in" th:each="a : ${all}"
+             th:classappend="${unlockedCodes.contains(a.code)} ? 'ch-unlocked' : 'ch-locked'">
+            <i class="bi ch-achievement-icon" th:classappend="${a.icon}"></i>
+            <h4 th:text="${a.title}">Title</h4>
+            <p class="ch-muted" th:text="${a.description}">description</p>
+            <div class="ch-achievement-xp">+<span th:text="${a.xpBonus}">0</span> XP</div>
+        </div>
+    </section>
+</main>
+
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>

@@ -1,0 +1,137 @@
+/* ==========================================================================
+   CYBER HEIST — Base / reset styles
+   ========================================================================== */
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle at 20% 0%, #14163a 0%, var(--ch-bg-void) 55%);
+    color: var(--ch-text-primary);
+    font-family: var(--ch-font-body);
+    font-size: 16px;
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+    html, body { cursor: auto; }
+    .ch-cursor-dot, .ch-cursor-ring { display: none; }
+}
+
+h1, h2, h3, h4, h5, .ch-font-display {
+    font-family: var(--ch-font-display);
+    letter-spacing: 0.03em;
+    margin: 0;
+}
+
+a { color: var(--ch-cyan); text-decoration: none; transition: color var(--ch-transition-fast); }
+a:hover { color: var(--ch-neon-blue); }
+
+.ch-muted { color: var(--ch-text-muted); }
+.ch-text-purple { color: var(--ch-neon-purple); }
+.ch-text-cyan { color: var(--ch-cyan); }
+.ch-text-pink { color: var(--ch-pink); }
+.ch-text-orange { color: var(--ch-orange); }
+
+/* Background grid + particle canvas ---------------------------------- */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(59, 130, 246, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(59, 130, 246, 0.06) 1px, transparent 1px);
+    background-size: 42px 42px;
+    z-index: 0;
+    pointer-events: none;
+    animation: ch-grid-drift 40s linear infinite;
+}
+
+.ch-particles {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Custom cursor -------------------------------------------------------- */
+.ch-cursor-dot, .ch-cursor-ring {
+    position: fixed;
+    top: 0; left: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: opacity 0.2s ease;
+}
+.ch-cursor-dot {
+    width: 6px; height: 6px;
+    background: var(--ch-cyan);
+    box-shadow: 0 0 10px var(--ch-cyan);
+}
+.ch-cursor-ring {
+    width: 34px; height: 34px;
+    border: 1.5px solid var(--ch-neon-purple);
+    box-shadow: 0 0 16px rgba(168, 85, 247, 0.4);
+}
+
+/* Glassmorphism ---------------------------------------------------------- */
+.ch-glass {
+    background: var(--ch-bg-panel);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--ch-radius-lg);
+    box-shadow: var(--ch-shadow-deep);
+    position: relative;
+}
+
+/* Layout ------------------------------------------------------------------ */
+.ch-app-body { position: relative; }
+
+.ch-main {
+    position: relative;
+    z-index: 1;
+    margin-left: var(--ch-sidebar-width);
+    padding: 40px 48px 80px;
+    max-width: 1280px;
+}
+
+.ch-page-header { margin-bottom: 28px; }
+.ch-eyebrow {
+    font-family: var(--ch-font-mono);
+    color: var(--ch-cyan);
+    letter-spacing: 0.25em;
+    font-size: 0.75rem;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+}
+.ch-hero-title {
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    background: var(--ch-gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+}
+.ch-hero-sub { color: var(--ch-text-muted); margin-top: 8px; font-size: 1.05rem; }
+
+.ch-title-glow {
+    font-size: 1.9rem;
+    text-align: center;
+    background: var(--ch-gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 18px rgba(168, 85, 247, 0.45));
+    margin: 14px 0 4px;
+}
+.ch-subtitle {
+    text-align: center;
+    color: var(--ch-text-muted);
+    font-family: var(--ch-font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+}

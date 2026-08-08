@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Operative Profile')}"></head>
+<body class="ch-app-body">
+
+<canvas id="particlesCanvas" class="ch-particles"></canvas>
+<div class="ch-cursor-dot"></div>
+<div class="ch-cursor-ring"></div>
+
+<div th:replace="~{fragments/sidebar :: loading}"></div>
+
+<div th:replace="~{fragments/sidebar :: sidebar('profile')}"></div>
+
+<main class="ch-main">
+    <section class="ch-profile-header ch-glass ch-fade-in">
+        <div class="ch-avatar-ring">
+            <i class="bi bi-person-circle"></i>
+        </div>
+        <div class="ch-profile-info">
+            <h1 class="ch-hero-title" th:text="${'@' + user.username}">@handle</h1>
+            <p class="ch-hero-sub">Level <span th:text="${user.level}">1</span> &middot; Rank #<span th:text="${rank}">-</span> &middot; Best Streak <span th:text="${user.bestStreak}">0</span></p>
+            <div class="ch-progress ch-progress-lg">
+                <div class="ch-progress-fill" th:style="'width:' + ${(user.xpIntoCurrentLevel * 100) / user.xpForNextLevel} + '%'"></div>
+            </div>
+            <p class="ch-muted small mt-1"><span th:text="${user.xpIntoCurrentLevel}">0</span> / <span th:text="${user.xpForNextLevel}">150</span> XP to next level</p>
+        </div>
+
+        <div class="ch-sound-settings">
+            <span class="ch-muted small d-block mb-1">Sound FX</span>
+            <div class="form-check form-switch ch-switch">
+                <input class="form-check-input" type="checkbox" role="switch" id="soundSettingToggle" th:checked="${user.soundEnabled}">
+                <label class="form-check-label" for="soundSettingToggle">Enabled</label>
+            </div>
+        </div>
+    </section>
+
+    <section class="ch-grid-stats">
+        <div class="ch-stat-card ch-glass ch-fade-in">
+            <i class="bi bi-controller ch-stat-icon ch-text-purple"></i>
+            <div class="ch-stat-value" th:text="${user.gamesPlayed}">0</div>
+            <div class="ch-stat-label">MISSIONS PLAYED</div>
+        </div>
+        <div class="ch-stat-card ch-glass ch-fade-in">
+            <i class="bi bi-check-circle-fill ch-stat-icon ch-text-cyan"></i>
+            <div class="ch-stat-value" th:text="${user.gamesWon}">0</div>
+            <div class="ch-stat-label">WINS</div>
+        </div>
+        <div class="ch-stat-card ch-glass ch-fade-in">
+            <i class="bi bi-x-circle-fill ch-stat-icon ch-text-pink"></i>
+            <div class="ch-stat-value" th:text="${user.gamesLost}">0</div>
+            <div class="ch-stat-label">LOSSES</div>
+        </div>
+        <div class="ch-stat-card ch-glass ch-fade-in">
+            <i class="bi bi-percent ch-stat-icon ch-text-orange"></i>
+            <div class="ch-stat-value" th:text="${user.winPercentage} + '%'">0%</div>
+            <div class="ch-stat-label">WIN RATE</div>
+        </div>
+    </section>
+
+    <section class="ch-grid-2col">
+        <div class="ch-panel ch-glass ch-fade-in">
+            <h3 class="ch-panel-title"><i class="bi bi-pie-chart-fill"></i> Wins vs Losses</h3>
+            <canvas id="winLossChart" height="220"></canvas>
+        </div>
+        <div class="ch-panel ch-glass ch-fade-in">
+            <h3 class="ch-panel-title"><i class="bi bi-graph-up"></i> XP Growth</h3>
+            <canvas id="xpChart" height="220"></canvas>
+        </div>
+    </section>
+
+    <section class="ch-panel ch-glass ch-fade-in">
+        <h3 class="ch-panel-title"><i class="bi bi-clock-history"></i> Mission Timeline</h3>
+        <div class="ch-timeline">
+            <div th:if="${#lists.isEmpty(history)}" class="ch-muted">No missions logged yet.</div>
+            <div class="ch-timeline-item" th:each="g : ${history}">
+                <div class="ch-timeline-dot" th:classappend="${g.result.name() == 'WON'} ? 'ch-icon-win' : (${g.result.name() == 'LOST'} ? 'ch-icon-loss' : 'ch-icon-pending')"></div>
+                <div class="ch-timeline-content">
+                    <strong th:text="${g.difficulty}">MEDIUM</strong> &middot;
+                    <span th:text="${g.result}">WON</span> &middot;
+                    <span th:text="${g.attemptsUsed} + '/' + ${g.maxAttempts} + ' attempts'">3/10</span>
+                    <span th:if="${g.xpEarned > 0}" class="ch-text-cyan"> &middot; +<span th:text="${g.xpEarned}">0</span> XP</span>
+                    <span th:if="${g.dailyChallenge}" class="ch-badge-mini">DAILY</span>
+                    <div class="ch-muted small" th:text="${#temporals.format(g.startedAt, 'MMM d, yyyy HH:mm')}">date</div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+<script th:src="@{/js/charts.js}"></script>
+<script th:inline="javascript">
+    window.CH_CHART_DATA = {
+        labels: /*[[${chartLabels}]]*/ [],
+        wins: /*[[${winCount}]]*/ 0,
+        losses: /*[[${lossCount}]]*/ 0,
+        xpTrajectory: /*[[${xpTrajectory}]]*/ []
+    };
+</script>
+</body>
+</html>

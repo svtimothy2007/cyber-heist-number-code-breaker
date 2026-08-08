@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Dashboard')}"></head>
+<body class="ch-app-body">
+
+<canvas id="particlesCanvas" class="ch-particles"></canvas>
+<div class="ch-cursor-dot"></div>
+<div class="ch-cursor-ring"></div>
+
+<div th:replace="~{fragments/sidebar :: loading}"></div>
+
+<div th:replace="~{fragments/sidebar :: sidebar('dashboard')}"></div>
+
+<main class="ch-main">
+
+    <!-- Hero -->
+    <section class="ch-hero ch-glass ch-fade-in">
+        <div class="ch-hero-text">
+            <p class="ch-eyebrow">WELCOME BACK, OPERATIVE</p>
+            <h1 class="ch-hero-title" th:text="${'@' + user.username}">@handle</h1>
+            <p class="ch-hero-sub">Level <span th:text="${user.level}">1</span> Hacker &middot; Global Rank #<span th:text="${rank}">-</span></p>
+            <a th:href="@{/game/select}" class="ch-btn ch-btn-primary ch-btn-glow mt-3">
+                <i class="bi bi-terminal-fill"></i> LAUNCH NEW MISSION
+            </a>
+        </div>
+        <div class="ch-hero-orb">
+            <div class="ch-orb-ring"></div>
+            <div class="ch-orb-core"><i class="bi bi-cpu-fill"></i></div>
+        </div>
+    </section>
+
+    <!-- Stat cards -->
+    <section class="ch-grid-stats">
+        <div class="ch-stat-card ch-glass ch-fade-in" style="--delay:0.05s">
+            <i class="bi bi-lightning-charge-fill ch-stat-icon ch-text-purple"></i>
+            <div class="ch-stat-value ch-counter" th:text="${user.xp}">0</div>
+            <div class="ch-stat-label">TOTAL XP</div>
+            <div class="ch-progress">
+                <div class="ch-progress-fill" th:style="'width:' + ${(user.xpIntoCurrentLevel * 100) / user.xpForNextLevel} + '%'"></div>
+            </div>
+        </div>
+        <div class="ch-stat-card ch-glass ch-fade-in" style="--delay:0.1s">
+            <i class="bi bi-trophy-fill ch-stat-icon ch-text-cyan"></i>
+            <div class="ch-stat-value ch-counter" th:text="${user.gamesWon}">0</div>
+            <div class="ch-stat-label">MISSIONS WON</div>
+        </div>
+        <div class="ch-stat-card ch-glass ch-fade-in" style="--delay:0.15s">
+            <i class="bi bi-graph-up-arrow ch-stat-icon ch-text-pink"></i>
+            <div class="ch-stat-value ch-counter" th:text="${user.winPercentage} + '%'">0%</div>
+            <div class="ch-stat-label">WIN RATE</div>
+        </div>
+        <div class="ch-stat-card ch-glass ch-fade-in" style="--delay:0.2s">
+            <i class="bi bi-fire ch-stat-icon ch-text-orange"></i>
+            <div class="ch-stat-value ch-counter" th:text="${user.currentStreak}">0</div>
+            <div class="ch-stat-label">CURRENT STREAK</div>
+        </div>
+    </section>
+
+    <section class="ch-grid-2col">
+        <!-- Daily challenge -->
+        <div class="ch-panel ch-glass ch-fade-in">
+            <h3 class="ch-panel-title"><i class="bi bi-calendar2-heart-fill"></i> Daily Challenge</h3>
+            <p class="ch-muted">A fresh code drops every 24 hours. Breach it for a bonus XP payout.</p>
+            <a th:if="${!dailyPlayed}" th:href="@{/game/select}" class="ch-btn ch-btn-accent">
+                <i class="bi bi-stars"></i> ACCEPT CHALLENGE
+            </a>
+            <div th:if="${dailyPlayed}" class="ch-alert ch-alert-success mb-0">
+                <i class="bi bi-check-circle-fill"></i> Today's challenge complete. Return tomorrow.
+            </div>
+        </div>
+
+        <!-- Achievements progress -->
+        <div class="ch-panel ch-glass ch-fade-in">
+            <h3 class="ch-panel-title"><i class="bi bi-patch-check-fill"></i> Achievements</h3>
+            <p class="ch-muted"><span th:text="${unlockedCount}">0</span> / <span th:text="${totalAchievements}">0</span> unlocked</p>
+            <div class="ch-progress">
+                <div class="ch-progress-fill ch-progress-cyan"
+                     th:style="'width:' + ${totalAchievements > 0 ? (unlockedCount * 100 / totalAchievements) : 0} + '%'"></div>
+            </div>
+            <a th:href="@{/achievements}" class="ch-link-arrow mt-2 d-inline-block">View all <i class="bi bi-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <!-- Recent activity -->
+    <section class="ch-panel ch-glass ch-fade-in">
+        <h3 class="ch-panel-title"><i class="bi bi-activity"></i> Recent Activity</h3>
+        <div class="ch-activity-feed">
+            <div th:if="${#lists.isEmpty(recentGames)}" class="ch-muted">No missions logged yet. Time to strike.</div>
+            <div class="ch-activity-item" th:each="g : ${recentGames}">
+                <div class="ch-activity-icon" th:classappend="${g.result.name() == 'WON'} ? 'ch-icon-win' : (${g.result.name() == 'LOST'} ? 'ch-icon-loss' : 'ch-icon-pending')">
+                    <i class="bi" th:classappend="${g.result.name() == 'WON'} ? 'bi-check-lg' : (${g.result.name() == 'LOST'} ? 'bi-x-lg' : 'bi-hourglass-split')"></i>
+                </div>
+                <div class="ch-activity-body">
+                    <div class="ch-activity-title">
+                        <span th:text="${g.difficulty}">EASY</span> mission
+                        <span th:if="${g.dailyChallenge}" class="ch-badge-mini">DAILY</span>
+                    </div>
+                    <div class="ch-activity-meta">
+                        <span th:text="${g.attemptsUsed} + '/' + ${g.maxAttempts} + ' attempts'">0/10</span>
+                        &middot;
+                        <span th:text="${g.result}">IN_PROGRESS</span>
+                        <span th:if="${g.result.name() == 'WON'}"> &middot; +<span th:text="${g.xpEarned}">0</span> XP</span>
+                    </div>
+                </div>
+                <a th:if="${g.result.name() == 'IN_PROGRESS'}" th:href="@{/game/play/{id}(id=${g.id})}" class="ch-btn ch-btn-sm ch-btn-outline">Resume</a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+<script th:inline="javascript">
+    window.CH_SOUND_ENABLED = /*[[${user.soundEnabled}]]*/ true;
+</script>
+</body>
+</html>

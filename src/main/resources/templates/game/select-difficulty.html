@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Select Mission')}"></head>
+<body class="ch-app-body">
+
+<canvas id="particlesCanvas" class="ch-particles"></canvas>
+<div class="ch-cursor-dot"></div>
+<div class="ch-cursor-ring"></div>
+
+<div th:replace="~{fragments/sidebar :: loading}"></div>
+
+<div th:replace="~{fragments/sidebar :: sidebar('game')}"></div>
+
+<main class="ch-main">
+    <section class="ch-page-header ch-fade-in">
+        <p class="ch-eyebrow">MISSION BRIEFING</p>
+        <h1 class="ch-hero-title">SELECT YOUR TARGET</h1>
+        <p class="ch-hero-sub">Choose a difficulty. You have exactly 10 attempts to breach the code.</p>
+    </section>
+
+    <form th:action="@{/game/start}" method="post" id="difficultyForm">
+        <section class="ch-grid-difficulty">
+            <label class="ch-diff-card ch-glass ch-fade-in" th:each="d, iter : ${difficulties}"
+                   th:classappend="'ch-diff-' + ${#strings.toLowerCase(d.name())}" th:style="'--delay:' + ${iter.index * 0.07} + 's'">
+                <input type="radio" name="difficulty" th:value="${d}" th:checked="${iter.index == 1}" required>
+                <div class="ch-diff-glow"></div>
+                <i class="bi bi-shield-lock-fill ch-diff-icon"></i>
+                <h3 th:text="${d}">MEDIUM</h3>
+                <p class="ch-muted" th:text="${d.description}">desc</p>
+                <div class="ch-diff-meta">
+                    <span><i class="bi bi-arrows-expand"></i> <span th:text="${d.minRange} + '-' + ${d.maxRange}">1-100</span></span>
+                    <span><i class="bi bi-lightning-fill"></i> <span th:text="${d.baseXpReward}">20</span> XP base</span>
+                </div>
+            </label>
+        </section>
+
+        <section class="ch-panel ch-glass ch-fade-in ch-daily-panel">
+            <div>
+                <h3 class="ch-panel-title"><i class="bi bi-calendar2-heart-fill"></i> Daily Challenge Mode</h3>
+                <p class="ch-muted mb-0">Same code for every hacker today. +25 bonus XP on a win.</p>
+            </div>
+            <div class="form-check form-switch ch-switch">
+                <input class="form-check-input" type="checkbox" role="switch" id="dailyToggle" name="daily" value="true" th:disabled="${dailyPlayed}">
+                <label class="form-check-label" for="dailyToggle" th:text="${dailyPlayed} ? 'Completed today' : 'Enable'"></label>
+            </div>
+        </section>
+
+        <button type="submit" class="ch-btn ch-btn-primary ch-btn-glow ch-btn-block ch-btn-lg mt-3">
+            <i class="bi bi-rocket-takeoff-fill"></i> BEGIN INFILTRATION
+        </button>
+    </form>
+</main>
+
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>

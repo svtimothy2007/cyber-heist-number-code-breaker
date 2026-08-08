@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Access Terminal')}"></head>
+<body class="ch-auth-body">
+
+<canvas id="particlesCanvas" class="ch-particles"></canvas>
+<div class="ch-cursor-dot"></div>
+<div class="ch-cursor-ring"></div>
+
+<div class="ch-auth-wrapper">
+    <div class="ch-auth-card ch-glass">
+        <div class="ch-auth-header">
+            <span class="ch-logo-glyph ch-logo-glyph-lg">◈</span>
+            <h1 class="ch-title-glow">CYBER HEIST</h1>
+            <p class="ch-subtitle">NUMBER CODE BREAKER // ACCESS TERMINAL</p>
+        </div>
+
+        <div th:if="${param.error}" class="ch-alert ch-alert-danger">
+            <i class="bi bi-exclamation-triangle-fill"></i> Invalid handle or passphrase. Access denied.
+        </div>
+        <div th:if="${param.logout}" class="ch-alert ch-alert-info">
+            <i class="bi bi-check-circle-fill"></i> Connection terminated safely.
+        </div>
+        <div th:if="${param.registered}" class="ch-alert ch-alert-success">
+            <i class="bi bi-shield-check"></i> Identity forged. You may now log in.
+        </div>
+
+        <form th:action="@{/login}" method="post" class="ch-form">
+            <div class="ch-input-group">
+                <label for="username">HANDLE</label>
+                <input type="text" id="username" name="username" class="ch-input" placeholder="your_handle" required autofocus>
+            </div>
+            <div class="ch-input-group">
+                <label for="password">PASSPHRASE</label>
+                <input type="password" id="password" name="password" class="ch-input" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="ch-btn ch-btn-primary ch-btn-block">
+                <i class="bi bi-unlock-fill"></i> INITIATE BREACH
+            </button>
+        </form>
+
+        <p class="ch-auth-switch">
+            No credentials on file? <a th:href="@{/register}">Forge an identity</a>
+        </p>
+    </div>
+</div>
+
+<script th:src="@{/js/cursor.js}"></script>
+<script th:src="@{/js/particles.js}"></script>
+</body>
+</html>

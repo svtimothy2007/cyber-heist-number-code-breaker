@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Active Mission')}"></head>
+<body class="ch-app-body">
+
+<canvas id="particlesCanvas" class="ch-particles"></canvas>
+<div class="ch-cursor-dot"></div>
+<div class="ch-cursor-ring"></div>
+
+<div th:replace="~{fragments/sidebar :: loading}"></div>
+
+<div th:replace="~{fragments/sidebar :: sidebar('game')}"></div>
+
+<main class="ch-main" id="gameRoot"
+      th:data-game-id="${game.id}"
+      th:data-min="${game.difficulty.minRange}"
+      th:data-max="${game.difficulty.maxRange}"
+      th:data-max-attempts="${game.maxAttempts}"
+      th:data-attempts-used="${game.attemptsUsed}"
+      th:data-result="${game.result}"
+      th:data-revealed-code="${state.revealedCode}"
+      th:data-xp-earned="${game.xpEarned}"
+      th:data-sound-enabled="${soundEnabled}">
+
+    <section class="ch-mission-header ch-fade-in">
+        <div>
+            <p class="ch-eyebrow">MISSION IN PROGRESS</p>
+            <h1 class="ch-hero-title" th:text="${game.difficulty} + ' PROTOCOL'">MEDIUM PROTOCOL</h1>
+            <p class="ch-hero-sub">Target range: <span th:text="${game.difficulty.minRange}">1</span>–<span th:text="${game.difficulty.maxRange}">100</span></p>
+        </div>
+        <div class="ch-attempts-ring">
+            <svg viewBox="0 0 120 120" class="ch-ring-svg">
+                <circle cx="60" cy="60" r="52" class="ch-ring-bg"></circle>
+                <circle cx="60" cy="60" r="52" class="ch-ring-fg" id="attemptsRingFg"></circle>
+            </svg>
+            <div class="ch-ring-label">
+                <span id="attemptsRemainingLabel" th:text="${state.attemptsRemaining}">10</span>
+                <small>LEFT</small>
+            </div>
+        </div>
+    </section>
+
+    <section class="ch-terminal ch-glass ch-fade-in">
+        <div class="ch-terminal-bar">
+            <span class="ch-dot ch-dot-red"></span><span class="ch-dot ch-dot-yellow"></span><span class="ch-dot ch-dot-green"></span>
+            <span class="ch-terminal-path">root@cyberheist:~/breach#</span>
+        </div>
+
+        <div class="ch-hint-display" id="hintDisplay">
+            <i class="bi bi-question-diamond-fill ch-hint-icon" id="hintIcon"></i>
+            <div>
+                <div class="ch-hint-label" id="hintLabel">AWAITING INPUT</div>
+                <div class="ch-hint-message" id="hintMessage">Enter a number to begin the breach sequence.</div>
+            </div>
+        </div>
+
+        <form id="guessForm" class="ch-guess-form" autocomplete="off">
+            <input type="number" id="guessInput" class="ch-input ch-guess-input"
+                   th:min="${game.difficulty.minRange}" th:max="${game.difficulty.maxRange}"
+                   th:placeholder="'ENTER CODE (' + ${game.difficulty.minRange} + '-' + ${game.difficulty.maxRange} + ')'"
+                   th:disabled="${game.result.name() != 'IN_PROGRESS'}" required>
+            <button type="submit" class="ch-btn ch-btn-primary ch-btn-glow" id="guessSubmitBtn"
+                    th:disabled="${game.result.name() != 'IN_PROGRESS'}">
+                <i class="bi bi-send-fill"></i> TRANSMIT
+            </button>
+        </form>
+
+        <div class="ch-history-log" id="historyLog">
+            <div class="ch-history-row" th:each="g : ${state.guesses}" th:attr="data-hint=${g.hint}">
+                <span class="ch-history-attempt" th:text="'#' + ${g.attemptNumber}">#1</span>
+                <span class="ch-history-value" th:text="${g.value}">42</span>
+                <span class="ch-history-hint" th:text="${g.hint}">TOO_HIGH</span>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Outcome overlay: win / loss celebration or failure sequence -->
+<div class="ch-outcome-overlay" id="outcomeOverlay">
+    <div class="ch-outcome-card ch-glass" id="outcomeCard">
+        <i class="bi ch-outcome-icon" id="outcomeIcon"></i>
+        <h2 class="ch-outcome-title" id="outcomeTitle"></h2>
+        <p class="ch-outcome-sub" id="outcomeSub"></p>
+        <p class="ch-outcome-code" id="outcomeCode"></p>
+        <div class="ch-outcome-actions">
+            <a th:href="@{/game/select}" class="ch-btn ch-btn-primary"><i class="bi bi-arrow-repeat"></i> NEW MISSION</a>
+            <a th:href="@{/dashboard}" class="ch-btn ch-btn-outline"><i class="bi bi-speedometer2"></i> DASHBOARD</a>
+        </div>
+    </div>
+    <canvas id="confettiCanvas" class="ch-confetti-canvas"></canvas>
+</div>
+
+<!-- Achievement unlock pop-up template -->
+<div class="ch-achievement-toast" id="achievementToast">
+    <i class="bi bi-award-fill"></i>
+    <div>
+        <div class="ch-achievement-toast-label">ACHIEVEMENT UNLOCKED</div>
+        <div class="ch-achievement-toast-title" id="achievementToastTitle"></div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+<script th:src="@{/js/game.js}"></script>
+</body>
+</html>

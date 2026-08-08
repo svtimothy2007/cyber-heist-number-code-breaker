@@ -1,0 +1,43 @@
+/* ==========================================================================
+   CYBER HEIST — Design tokens
+   ========================================================================== */
+:root {
+    /* Core palette */
+    --ch-bg-void: #05060f;
+    --ch-bg-deep: #090b1a;
+    --ch-bg-panel: rgba(18, 20, 40, 0.55);
+    --ch-bg-panel-solid: #12142a;
+
+    --ch-neon-blue: #3b82f6;
+    --ch-neon-purple: #a855f7;
+    --ch-cyan: #22d3ee;
+    --ch-pink: #ec4899;
+    --ch-orange: #fb923c;
+    --ch-green: #34d399;
+    --ch-red: #f43f5e;
+    --ch-yellow: #fbbf24;
+
+    --ch-text-primary: #e6e9ff;
+    --ch-text-muted: #8b90b8;
+    --ch-border-glow: rgba(168, 85, 247, 0.35);
+
+    --ch-gradient-primary: linear-gradient(135deg, var(--ch-neon-blue), var(--ch-neon-purple));
+    --ch-gradient-accent: linear-gradient(135deg, var(--ch-cyan), var(--ch-neon-blue));
+    --ch-gradient-danger: linear-gradient(135deg, var(--ch-pink), var(--ch-red));
+
+    --ch-font-display: 'Orbitron', sans-serif;
+    --ch-font-body: 'Rajdhani', sans-serif;
+    --ch-font-mono: 'Share Tech Mono', monospace;
+
+    --ch-radius-sm: 10px;
+    --ch-radius-md: 16px;
+    --ch-radius-lg: 24px;
+
+    --ch-shadow-glow-blue: 0 0 24px rgba(59, 130, 246, 0.35);
+    --ch-shadow-glow-purple: 0 0 24px rgba(168, 85, 247, 0.35);
+    --ch-shadow-deep: 0 20px 60px rgba(0, 0, 0, 0.55);
+
+    --ch-sidebar-width: 260px;
+    --ch-transition-fast: 0.18s ease;
+    --ch-transition-med: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}

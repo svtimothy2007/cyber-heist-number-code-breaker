@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Leaderboard')}"></head>
+<body class="ch-app-body">
+
+<canvas id="particlesCanvas" class="ch-particles"></canvas>
+<div class="ch-cursor-dot"></div>
+<div class="ch-cursor-ring"></div>
+
+<div th:replace="~{fragments/sidebar :: loading}"></div>
+
+<div th:replace="~{fragments/sidebar :: sidebar('leaderboard')}"></div>
+
+<main class="ch-main">
+    <section class="ch-page-header ch-fade-in">
+        <p class="ch-eyebrow">GLOBAL RANKINGS</p>
+        <h1 class="ch-hero-title">TOP HACKERS</h1>
+        <p class="ch-hero-sub">The network's most formidable code breakers, ranked by XP.</p>
+    </section>
+
+    <section class="ch-panel ch-glass ch-fade-in">
+        <div class="ch-leaderboard-list">
+            <div th:if="${#lists.isEmpty(entries)}" class="ch-muted">No hackers have made a mark yet. Be the first.</div>
+            <div class="ch-leaderboard-row" th:each="e, iter : ${entries}"
+                 th:classappend="${e.username == currentUsername} ? 'ch-leaderboard-self' : ''">
+                <div class="ch-leaderboard-rank" th:classappend="${iter.index == 0} ? 'ch-rank-gold' : (${iter.index == 1} ? 'ch-rank-silver' : (${iter.index == 2} ? 'ch-rank-bronze' : ''))"
+                     th:text="'#' + ${iter.index + 1}">#1</div>
+                <div class="ch-leaderboard-avatar"><i class="bi bi-person-circle"></i></div>
+                <div class="ch-leaderboard-info">
+                    <div class="ch-leaderboard-name" th:text="${'@' + e.username}">@handle</div>
+                    <div class="ch-muted small">Level <span th:text="${e.level}">1</span> &middot; <span th:text="${e.gamesWon}">0</span> wins &middot; <span th:text="${e.winPercentage}">0</span>% win rate &middot; best streak <span th:text="${e.bestStreak}">0</span></div>
+                </div>
+                <div class="ch-leaderboard-xp"><span th:text="${e.xp}">0</span> <small>XP</small></div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>

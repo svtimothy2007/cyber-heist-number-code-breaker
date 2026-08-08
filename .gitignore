@@ -1,0 +1,14 @@
+target/
+.idea/
+.vscode/
+*.class
+*.log
+
+# Environment / secrets
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+src/main/resources/application.properties

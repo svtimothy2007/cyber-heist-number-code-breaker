@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('System Error')}"></head>
+<body class="ch-auth-body">
+
+<canvas id="particlesCanvas" class="ch-particles"></canvas>
+
+<div class="ch-auth-wrapper">
+    <div class="ch-auth-card ch-glass ch-error-card">
+        <i class="bi bi-exclamation-octagon-fill ch-error-icon"></i>
+        <h1 class="ch-title-glow" th:text="${errorTitle} ?: 'SYSTEM ERROR'">SYSTEM ERROR</h1>
+        <p class="ch-subtitle" th:text="${errorMessage} ?: 'An unexpected fault occurred.'">message</p>
+        <a href="/dashboard" class="ch-btn ch-btn-primary ch-btn-block mt-3">
+            <i class="bi bi-house-door-fill"></i> RETURN TO DASHBOARD
+        </a>
+    </div>
+</div>
+
+<script th:src="@{/js/particles.js}"></script>
+</body>
+</html>

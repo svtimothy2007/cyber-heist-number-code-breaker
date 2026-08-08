@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Forge Identity')}"></head>
+<body class="ch-auth-body">
+
+<canvas id="particlesCanvas" class="ch-particles"></canvas>
+<div class="ch-cursor-dot"></div>
+<div class="ch-cursor-ring"></div>
+
+<div class="ch-auth-wrapper">
+    <div class="ch-auth-card ch-glass">
+        <div class="ch-auth-header">
+            <span class="ch-logo-glyph ch-logo-glyph-lg">◈</span>
+            <h1 class="ch-title-glow">JOIN THE NETWORK</h1>
+            <p class="ch-subtitle">CREATE YOUR HACKER IDENTITY</p>
+        </div>
+
+        <div th:if="${registrationError}" class="ch-alert ch-alert-danger">
+            <i class="bi bi-exclamation-triangle-fill"></i> <span th:text="${registrationError}"></span>
+        </div>
+
+        <form th:action="@{/register}" th:object="${registerRequest}" method="post" class="ch-form">
+            <div class="ch-input-group">
+                <label for="username">HANDLE</label>
+                <input type="text" id="username" th:field="*{username}" class="ch-input" placeholder="choose_a_handle">
+                <span class="ch-field-error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></span>
+            </div>
+            <div class="ch-input-group">
+                <label for="email">EMAIL</label>
+                <input type="email" id="email" th:field="*{email}" class="ch-input" placeholder="you@domain.net">
+                <span class="ch-field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+            </div>
+            <div class="ch-input-group">
+                <label for="password">PASSPHRASE</label>
+                <input type="password" id="password" th:field="*{password}" class="ch-input" placeholder="min 6 characters">
+                <span class="ch-field-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></span>
+            </div>
+            <div class="ch-input-group">
+                <label for="confirmPassword">CONFIRM PASSPHRASE</label>
+                <input type="password" id="confirmPassword" th:field="*{confirmPassword}" class="ch-input" placeholder="repeat passphrase">
+                <span class="ch-field-error" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></span>
+            </div>
+            <button type="submit" class="ch-btn ch-btn-primary ch-btn-block">
+                <i class="bi bi-fingerprint"></i> FORGE IDENTITY
+            </button>
+        </form>
+
+        <p class="ch-auth-switch">
+            Already in the network? <a th:href="@{/login}">Access terminal</a>
+        </p>
+    </div>
+</div>
+
+<script th:src="@{/js/cursor.js}"></script>
+<script th:src="@{/js/particles.js}"></script>
+</body>
+</html>
