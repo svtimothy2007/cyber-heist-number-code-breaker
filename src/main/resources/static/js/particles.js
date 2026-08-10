@@ -19,7 +19,7 @@
     }
 
     function createParticles() {
-        const count = Math.min(60, Math.floor((width * height) / 22000));
+        const count = Math.min(24, Math.floor((width * height) / 50000));
         particles = Array.from({ length: count }, () => ({
             x: Math.random() * width,
             y: Math.random() * height,
@@ -43,8 +43,7 @@
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
             ctx.fillStyle = p.color + p.alpha + ')';
-            ctx.shadowBlur = 6;
-            ctx.shadowColor = p.color + '0.8)';
+            ctx.shadowBlur = 0;
             ctx.fill();
         }
         requestAnimationFrame(tick);

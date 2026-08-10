@@ -38,3 +38,16 @@
     .ch-title-glow { font-size: 1.5rem; }
     .ch-auth-card { padding: 30px 22px; }
 }
+
+/* Performance: lighter visual effects on smaller screens */
+@media (max-width: 768px) {
+    .ch-glass {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: var(--ch-bg-panel-solid);
+    }
+
+    body::before {
+        animation: none;
+    }
+}

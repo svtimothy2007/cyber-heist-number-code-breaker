@@ -12,13 +12,12 @@ html, body {
     font-size: 16px;
     min-height: 100vh;
     overflow-x: hidden;
-    cursor: none;
+    cursor: auto;
 }
 
 @media (hover: none), (pointer: coarse) {
     html, body { cursor: auto; }
-    .ch-cursor-dot, .ch-cursor-ring { display: none; }
-}
+    }
 
 h1, h2, h3, h4, h5, .ch-font-display {
     font-family: var(--ch-font-display);
@@ -54,27 +53,6 @@ body::before {
     inset: 0;
     z-index: 0;
     pointer-events: none;
-}
-
-/* Custom cursor -------------------------------------------------------- */
-.ch-cursor-dot, .ch-cursor-ring {
-    position: fixed;
-    top: 0; left: 0;
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9999;
-    transform: translate(-50%, -50%);
-    transition: opacity 0.2s ease;
-}
-.ch-cursor-dot {
-    width: 6px; height: 6px;
-    background: var(--ch-cyan);
-    box-shadow: 0 0 10px var(--ch-cyan);
-}
-.ch-cursor-ring {
-    width: 34px; height: 34px;
-    border: 1.5px solid var(--ch-neon-purple);
-    box-shadow: 0 0 16px rgba(168, 85, 247, 0.4);
 }
 
 /* Glassmorphism ---------------------------------------------------------- */
@@ -135,3 +113,8 @@ body::before {
     font-size: 0.8rem;
     letter-spacing: 0.15em;
 }
+
+/* Normal system cursor: custom cursor disabled */
+
+/* Custom cursor fully disabled */
+html, body, * { cursor: auto !important; }
